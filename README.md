@@ -400,20 +400,23 @@ evaluation has a standard error of about ±0.07.
 
 ```bash
 uv run scripts/eval_rlt_real.py \
-    --checkpoint_dir checkpoints/pi05_rlt_only_libero_base/rlt_libero_goal \
-    --config_name pi05_rlt_only_libero_base \
     --td3_checkpoint checkpoints/rlt_pi05_rlt_only_libero_base/libero_goal/my_run/140 \
-    --suite libero_goal --task_id 2 --eval_episodes 48 --total_num_envs 16 \
-    --n_critics 5 --also_vla_baseline
+    --eval_episodes 48 --total_num_envs 16 --also_vla_baseline
 ```
 
-`eval_rlt_real.py` has its own defaults (e.g. `--n_critics 2`). Pass every
-architecture flag the run used: `--n_critics`, `--hidden`, `--critic_input_norm`,
-`--gvf_channels`, and `--rlt_width` if set.
+The evaluator reads the training run's `run_config.json`, which training writes into
+the run directory at startup. From it, it takes the stage-1 checkpoint, config, suite,
+task, prompt and policy architecture (`--n_critics`, `--hidden`, `--critic_input_norm`,
+`--gvf_channels`, …). It also loads the run's `action_space.npz` and the step's
+`zrl_norm.npz`. A flag you pass explicitly overrides the run's value, with a warning.
 
 ---
 
 ## 4. Real robot pipeline (Franka)
+
+> **Shortest path:** [`FRANKA_RLT_QUICKSTART.md`](FRANKA_RLT_QUICKSTART.md) walks
+> through plain RLT on a Franka end to end, with a one-command launcher
+> (`scripts/run_franka_rlt.sh`). This section is the full reference, including LVF.
 
 The real-robot path uses the same scripts as simulation. The differences are:
 
@@ -652,12 +655,8 @@ machine.
 ```bash
 # GPU machine
 uv run scripts/eval_rlt_real.py \
-    --checkpoint_dir checkpoints/pi05_rlt_only_my_task/my_task \
-    --config_name pi05_rlt_only_my_task \
     --td3_checkpoint checkpoints/rlt_pi05_rlt_only_my_task/libero_10/my_task_rlt/200 \
-    --real_robot_ports 8000 --total_num_envs 1 --eval_episodes 20 \
-    --task_prompts "0:pick black book and place it in book holder" \
-    --n_critics 5 --critic_input_norm --also_vla_baseline
+    --real_robot_ports 8000 --eval_episodes 20 --also_vla_baseline
 
 # robot machine
 python examples/franka_real/eval_pi05_real.py --episodes 20 --server_ip <trainer-ip>
@@ -665,8 +664,9 @@ python examples/franka_real/eval_pi05_real.py --episodes 20 --server_ip <trainer
 
 This runs the deterministic policy (actor mean, reference always given) with no
 updates. `--also_vla_baseline` also evaluates the raw SFT policy, which gives the
-before/after comparison. `--monitor_dir` adds a live plot of the critic's values. Pass
-the training run's architecture flags, as in simulation.
+before/after comparison. `--monitor_dir` adds a live plot of the critic's values. As
+in simulation, the run's `run_config.json` supplies the checkpoint, prompt and
+architecture.
 
 ---
 
@@ -767,6 +767,8 @@ Full docs: the `Config` dataclass in `scripts/train_rlt_libero.py`.
 | `scripts/compute_action_space.py` / `compute_norm_stats.py` | action box / normalization stats |
 | `scripts/serve_policy.py`, `eval_libero_sim.py` | serve or evaluate a plain SFT policy |
 | `scripts/slurm/` | cluster launchers for every step |
+| `scripts/run_franka_rlt.sh` | one-command plain-RLT launcher for a real Franka (see `FRANKA_RLT_QUICKSTART.md`) |
+| `FRANKA_RLT_QUICKSTART.md` | step-by-step guide: plain RLT on a Franka, from demos to evaluation |
 | `examples/franka_raw/` | download and convert robot HDF5 data; plain SFT robot evaluation |
 | `examples/franka_real/` | robot-side clients for RL training and evaluation |
 | `assets/action_space/` | demo-fitted action boxes from our experiments |
