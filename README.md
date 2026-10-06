@@ -786,4 +786,10 @@ Built on [openpi](https://github.com/Physical-Intelligence/openpi) by Physical
 Intelligence. The LIBERO environment-pool layout follows
 [RLinf](https://github.com/RLinf/RLinf). The RL-token method is from arXiv 2604.23073.
 
-Apache 2.0 (`LICENSE`). Gemma-derived weights are subject to `LICENSE_GEMMA.txt`.
+This project is a modified version of openpi and is released under the Apache License,
+Version 2.0 (`LICENSE`), like openpi itself. [`NOTICE`](NOTICE) lists which openpi
+files were modified and which were added; modified source files also carry a one-line
+notice at the top. Third-party components keep their own licenses: LIBERO (MIT) and
+ALOHA, both git submodules; Hugging Face Transformers-derived files (Apache 2.0). No
+model weights are distributed here; Gemma-derived weights downloaded from openpi are
+subject to the Gemma Terms of Use (`LICENSE_GEMMA.txt`).

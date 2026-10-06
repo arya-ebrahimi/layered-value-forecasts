@@ -1,3 +1,4 @@
+# Modified from openpi (Physical Intelligence, Apache-2.0) by the RLT + LVF authors; see NOTICE.
 """See _CONFIGS for the list of available configs."""
 
 import abc

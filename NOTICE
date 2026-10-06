@@ -1,0 +1,53 @@
+RLT + LVF: online RL fine-tuning of pi0.5
+Copyright 2026 The RLT + LVF authors
+
+This product is a modified version of openpi
+(https://github.com/Physical-Intelligence/openpi), developed by Physical Intelligence
+and licensed under the Apache License, Version 2.0. It is based on openpi commit
+e6b044115c075dc64a2e4e23d33ea3a3c293f123 (2026-03-13). The full license text is in
+LICENSE.
+
+------------------------------------------------------------------------------------
+Files from openpi that were modified
+------------------------------------------------------------------------------------
+src/openpi/models/pi0.py                         RL-token (RLT) module and rlt_only loss
+src/openpi/models/pi0_config.py                  RLT model options and freeze filter
+src/openpi/models_pytorch/gemma_pytorch.py       import paths
+src/openpi/training/config.py                    RLT stage-1, LIBERO and Franka configs;
+                                                 LIBERO task filtering; Franka data config
+src/openpi/training/data_loader.py               task filtering via episode subsets
+src/openpi/training/weight_loaders.py            configurable missing-parameter regex
+packages/openpi-client/src/openpi_client/websocket_client_policy.py
+                                                 reward/done reporting for online RL
+pyproject.toml, uv.lock                          LIBERO dependencies and local stubs
+examples/libero/requirements.txt                 MuJoCo version
+.gitignore                                       ignore rules
+README.md                                        rewritten for this project
+
+All other files under src/openpi, packages/, examples/ and scripts/ that also exist in
+openpi are unchanged.
+
+------------------------------------------------------------------------------------
+Files added by this project
+------------------------------------------------------------------------------------
+src/openpi/models/rl_token.py
+src/openpi/training/rlt/
+src/openpi/policies/franka_policy.py
+scripts/train_rlt_libero.py, scripts/eval_rlt_real.py, scripts/compute_action_space.py,
+scripts/eval_libero_sim.py, scripts/run_franka_rlt.sh, scripts/slurm/
+examples/franka_raw/, examples/franka_real/, examples/convert_pytorch_model_to_jax.py
+assets/action_space/
+stubs/
+docs/rlt.md, FRANKA_RLT_QUICKSTART.md, NOTICE
+
+------------------------------------------------------------------------------------
+Third-party components
+------------------------------------------------------------------------------------
+- LIBERO (third_party/libero, git submodule): MIT License, see that repository.
+- ALOHA (third_party/aloha, git submodule): see that repository's license.
+- Files under src/openpi/models_pytorch/transformers_replace/ are derived from
+  Hugging Face Transformers (Apache License 2.0), as distributed with openpi.
+- The LIBERO environment-pool design follows RLinf
+  (https://github.com/RLinf/RLinf, Apache License 2.0).
+- Gemma model weights are not distributed with this repository. Their use is subject
+  to the Gemma Terms of Use in LICENSE_GEMMA.txt.

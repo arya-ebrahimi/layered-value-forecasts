@@ -1,3 +1,4 @@
+# Modified from openpi (Physical Intelligence, Apache-2.0) by the RLT + LVF authors; see NOTICE.
 import logging
 import time
 from typing import Dict, Optional, Tuple
